@@ -932,11 +932,48 @@
       font-weight: 500;
       min-height: 20px;
     }
+    /* Hujan Bunga & Daun Meriah Khusus Layar Awalan */
+    .intro-petal-layer {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 9999;
+      transition: opacity 0.8s ease;
+    }
+    .intro-petal-layer.is-hidden {
+      opacity: 0;
+    }
+    .intro-petal {
+      position: absolute;
+      top: -12%;
+      user-select: none;
+      pointer-events: none;
+      opacity: var(--p-op, 0.72);
+      font-size: var(--p-size, 20px);
+      filter: drop-shadow(0 4px 8px rgba(168, 85, 247, 0.16));
+      animation: introPetalFall var(--p-dur, 8s) linear infinite;
+      animation-delay: var(--p-delay, 0s);
+      will-change: transform;
+    }
+    @keyframes introPetalFall {
+      0% {
+        transform: translate3d(0, -12vh, 0) rotate(0deg) scale(0.95);
+      }
+      50% {
+        transform: translate3d(var(--p-sway, 32px), 48vh, 0) rotate(190deg) scale(1.05);
+      }
+      100% {
+        transform: translate3d(calc(var(--p-sway, 32px) * -0.7), 114vh, 0) rotate(380deg) scale(0.95);
+      }
+    }
 
 
   </style>
 </head>
 <body>
+    <div class="intro-petal-layer" id="introPetalLayer" aria-hidden="true"></div>
+
   <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
   <div class="fireworks-layer" id="fireworksLayer" aria-hidden="true"></div>
 
@@ -1890,6 +1927,45 @@
         replyEl.textContent = 'Eits, nggak ada tombol "Skip" kayak di chat tadi wkwk. Coba pencet tombol "Sah dong!" di sebelahnya 😆';
       }
     }
+     // Hujan Bunga & Daun Meriah di Layar Awalan (Otomatis Mereda Setelah Masuk)
+    (function initIntroPetals() {
+      const layer = document.getElementById('introPetalLayer');
+      if (!layer) return;
+
+      const items = ['🌸', '🌺', '🌷', '🪻', '🍃', '🌿', '🪷', '✨'];
+      const total = 48; // Lebih ramai & meriah khusus pembuka
+
+      for (let i = 0; i < total; i++) {
+        const el = document.createElement('span');
+        el.className = 'intro-petal';
+        el.textContent = items[Math.floor(Math.random() * items.length)];
+
+        const left = Math.random() * 100;
+        const size = 14 + Math.random() * 14;                 // 14px - 28px (variatif)
+        const opacity = (0.45 + Math.random() * 0.40).toFixed(2); // 0.45 - 0.85 (cerah & jelas)
+        const duration = (6.5 + Math.random() * 6.5).toFixed(1);  // 6.5s - 13s (lebih hidup)
+        const delay = (-Math.random() * 12).toFixed(1);           // langsung penuh sejak detik 0
+        const sway = (Math.random() > 0.5 ? 1 : -1) * (18 + Math.random() * 38);
+
+        el.style.left = left + '%';
+        el.style.setProperty('--p-size', size + 'px');
+        el.style.setProperty('--p-op', opacity);
+        el.style.setProperty('--p-dur', duration + 's');
+        el.style.setProperty('--p-delay', delay + 's');
+        el.style.setProperty('--p-sway', sway + 'px');
+
+        layer.appendChild(el);
+      }
+
+      // Saat tombol pembuka diklik, hujan meriah ini memudar halus biar sesi baca tetap adem
+      const startBtn = document.getElementById('startBtn') || document.querySelector('#introGate button');
+      if (startBtn) {
+        startBtn.addEventListener('click', () => {
+          layer.classList.add('is-hidden');
+          setTimeout(() => layer.remove(), 900);
+        });
+      }
+    })();
 
   </script>
 </body>
