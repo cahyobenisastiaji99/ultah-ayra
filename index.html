@@ -55,23 +55,24 @@
       overflow: hidden;
       z-index: 1;
     }
-
-    .petal {
+      .petal {
       position: absolute;
       top: -40px;
-      width: 14px;
-      height: 18px;
+      width: 19px;
+      height: 24px;
       border-radius: 75% 15% 75% 15%;
-      opacity: 0.72;
+      opacity: 0.86;
+      filter: drop-shadow(0 2px 5px rgba(107, 33, 168, 0.22));
       animation: fall linear infinite;
     }
 
     @keyframes fall {
-      0% { transform: translate3d(0, -20px, 0) rotate(0deg); opacity: 0; }
-      12% { opacity: 0.72; }
-      88% { opacity: 0.72; }
-      100% { transform: translate3d(var(--drift, 35px), 105vh, 0) rotate(320deg); opacity: 0; }
+      0% { transform: translate3d(0, -20px, 0) rotate(0deg); }
+      12% { opacity: 0.86; }
+      88% { opacity: 0.86; }
+      100% { transform: translate3d(var(--drift, 0px), 35px, 0) rotate(360deg); }
     }
+
 
     /* Layer kembang api */
     .fireworks-layer {
@@ -1924,10 +1925,10 @@
       const replyEl = document.getElementById('officialReply');
       if (!replyEl) return;
       if (pilihan === 'yes') {
-        replyEl.textContent = 'Nah gitu dong,alhamdulillah sah nih ya!? Nggak boleh salting sendiri lagi—lanjut baca surat dari aku tuh 🤗💜';
+        replyEl.textContent = 'Nah gitu dong,alhamdulillah sah nih ya?jadinya tanggal 12 12 yaa😆sama kayak ultahmu biar double penting hari itu wkwkwkkw. 🤣🥰yaudah,lanjut baca surat dari aku tuh🤗💜';
         if (typeof spawnConfetti === 'function') spawnConfetti();
       } else {
-        replyEl.textContent = 'Eits, nggak ada tombol "Skip" kayak di chat tadi wkwk. Coba pencet tombol "Sah dong!" di sebelahnya 😆';
+        replyEl.textContent = 'Eits, nggak ada tombol "Skip" kayak di chat tadi wkwk🤭😜😋. Coba pencet tombol "Sah dong!" di sebelahnya 😆😜';
       }
     }
      // Hujan Bunga & Daun Meriah di Layar Awalan (Otomatis Mereda Setelah Masuk)
